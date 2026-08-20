@@ -227,3 +227,99 @@ document
   .forEach((element) => {
     observer.observe(element);
   });
+
+  /* =========================================
+   LNKademy LAUNCH COUNTDOWN
+========================================= */
+
+/*
+  CHANGE THIS DATE TO YOUR REAL LAUNCH DATE.
+
+  Format:
+  YYYY-MM-DDTHH:MM:SS
+
+  Example:
+  August 31, 2026 at 12:00 PM
+*/
+
+const launchDate = new Date("2026-09-15T12:00:00+03:00").getTime();
+
+const daysElement = document.getElementById("days");
+const hoursElement = document.getElementById("hours");
+const minutesElement = document.getElementById("minutes");
+const secondsElement = document.getElementById("seconds");
+
+const countdownElement = document.getElementById("countdown");
+
+
+function updateCountdown() {
+
+  const now = new Date().getTime();
+
+  const distance = launchDate - now;
+
+
+  /* Launch date reached */
+
+  if (distance <= 0) {
+
+    countdownElement.innerHTML = `
+      <div class="countdown-finished">
+        Lnkademy is live.
+      </div>
+    `;
+
+    return;
+  }
+
+
+  /* Calculate remaining time */
+
+  const days = Math.floor(
+    distance / (1000 * 60 * 60 * 24)
+  );
+
+  const hours = Math.floor(
+    (distance % (1000 * 60 * 60 * 24)) /
+    (1000 * 60 * 60)
+  );
+
+  const minutes = Math.floor(
+    (distance % (1000 * 60 * 60)) /
+    (1000 * 60)
+  );
+
+  const seconds = Math.floor(
+    (distance % (1000 * 60)) /
+    1000
+  );
+
+
+  /* Update UI */
+
+  daysElement.textContent = String(days).padStart(2, "0");
+
+  hoursElement.textContent = String(hours).padStart(2, "0");
+
+  minutesElement.textContent = String(minutes).padStart(2, "0");
+
+  secondsElement.textContent = String(seconds).padStart(2, "0");
+}
+
+
+/* Initial update */
+
+updateCountdown();
+
+
+/* Update every second */
+
+const countdownInterval = setInterval(() => {
+
+  updateCountdown();
+
+  if (new Date().getTime() >= launchDate) {
+    clearInterval(countdownInterval);
+  }
+
+}, 1000);

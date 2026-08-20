@@ -2411,3 +2411,236 @@ a {
     font-size: 43px;
   }
 }
+
+/* =========================================
+   LAUNCH COUNTDOWN
+========================================= */
+
+.launch-countdown {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(
+      circle at 15% 50%,
+      rgba(45, 99, 243, 0.09),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 85% 50%,
+      rgba(30, 200, 200, 0.10),
+      transparent 32%
+    ),
+    #f8faff;
+}
+
+.launch-countdown::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgba(45, 99, 243, 0.08);
+  border-radius: 50%;
+  top: 50%;
+  left: -220px;
+  transform: translateY(-50%);
+}
+
+.launch-countdown::after {
+  content: "";
+  position: absolute;
+  width: 520px;
+  height: 520px;
+  border: 1px solid rgba(30, 200, 200, 0.08);
+  border-radius: 50%;
+  top: 50%;
+  right: -280px;
+  transform: translateY(-50%);
+}
+
+.countdown-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  margin: auto;
+  text-align: center;
+}
+
+.countdown-heading {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.countdown-heading h2 {
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.05;
+  letter-spacing: -0.055em;
+  margin: 0 0 18px;
+}
+
+.countdown-heading h2 span {
+  color: var(--blue);
+}
+
+.countdown-heading p {
+  max-width: 580px;
+  margin: auto;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 55px;
+}
+
+.countdown-item {
+  min-width: 145px;
+  padding: 27px 20px 23px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 18px 55px rgba(31, 56, 110, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.countdown-item strong {
+  display: block;
+  color: var(--navy);
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown-item span {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+}
+
+.countdown-separator {
+  color: var(--blue);
+  font-size: 28px;
+  font-weight: 800;
+  margin-top: -20px;
+}
+
+.countdown-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 30px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: #eef5ff;
+  color: #53617a;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.countdown-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--aqua);
+  box-shadow: 0 0 0 5px rgba(30, 200, 200, 0.10);
+  animation: countdownPulse 1.8s ease-in-out infinite;
+}
+
+.countdown-finished {
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  color: var(--blue);
+}
+
+@keyframes countdownPulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+
+/* =========================================
+   COUNTDOWN RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .countdown {
+    gap: 10px;
+  }
+
+  .countdown-item {
+    min-width: 120px;
+  }
+}
+
+@media (max-width: 680px) {
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .countdown-separator {
+    display: none;
+  }
+
+  .countdown-item {
+    min-width: 0;
+    padding: 25px 15px 20px;
+  }
+
+  .countdown-item strong {
+    font-size: 42px;
+  }
+
+  .countdown-heading h2 {
+    font-size: 40px;
+  }
+}
+
+@media (max-width: 420px) {
+  .countdown {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .countdown-item {
+    padding: 21px 10px 18px;
+    border-radius: 17px;
+  }
+
+  .countdown-item strong {
+    font-size: 35px;
+  }
+
+  .countdown-item span {
+    font-size: 8px;
+  }
+
+  .countdown-note {
+    font-size: 8px;
+  }
+}
